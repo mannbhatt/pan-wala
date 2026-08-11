@@ -1,9 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useCallback, useEffect, useState } from "react";
-import { Bell, Info, Settings, RefreshCw, Share2 } from "lucide-react";
+import { Bell, Info, Settings, RefreshCw, Share2, Feather } from "lucide-react";
 import { toast } from "sonner";
 import shopImg from "@/assets/paan-shop.jpg";
-import { BUMPERS, CATEGORIES, tracks as ALL_TRACKS } from "@/components/paan/data";
+import shopImgMobile from "@/assets/paan-shop-mobile.png";
+import { BUMPERS, CATEGORIES, SHAYARIS, tracks as ALL_TRACKS } from "@/components/paan/data";
 import { PlayerBar } from "@/components/paan/PlayerBar";
 import { QueueOverlay } from "@/components/paan/QueueOverlay";
 import { useYouTubeRadio } from "@/components/paan/useYouTubeRadio";
@@ -110,6 +111,21 @@ function Index() {
     if (id && ALL_TRACKS.some((t) => t.id === id)) setQueueOpen(true);
   }, []);
 
+  const [shayariIndex, setShayariIndex] = useState(0);
+
+  const showShayari = useCallback(() => {
+    setShayariIndex((prev) => {
+      const next = (prev + 1) % SHAYARIS.length;
+      toast(SHAYARIS[next], {
+        id: "shayari-toast",
+        icon: "✒️",
+        duration: 4000,
+        className: "font-display text-base whitespace-pre-line",
+      });
+      return next;
+    });
+  }, []);
+
   const shareCurrentTrack = useCallback(async () => {
     const t = radio.track;
     const url = `${location.origin}${location.pathname}?track=${t.id}`;
@@ -166,13 +182,15 @@ function Index() {
 
   return (
     <main className="dark relative min-h-screen overflow-hidden bg-background font-sans text-foreground">
-      <img
-        src={shopImg}
-        alt="Illustration of a paan shop at dusk: a shopkeeper rolling a betel leaf behind a counter of glass jars, with marigold garlands and hanging foil pouches overhead"
-        width={1920}
-        height={1200}
-        className="absolute inset-0 size-full object-cover"
-      />
+      <picture className="absolute inset-0 size-full">
+        <source media="(max-width: 639px)" srcSet={shopImgMobile} />
+        <source media="(min-width: 640px)" srcSet={shopImg} />
+        <img
+          src={shopImg}
+          alt="Illustration of a paan shop at dusk"
+          className="size-full object-cover"
+        />
+      </picture>
       <div className="absolute inset-0 bg-gradient-to-b from-[oklch(0.18_0.03_180/0.55)] via-transparent to-[oklch(0.16_0.03_180/0.72)]" />
 
       {/* Hidden audio engine */}
@@ -259,7 +277,7 @@ function Index() {
             <p
               id="bumperText"
               aria-live="polite"
-              className="text-scrim truncate text-center text-xs italic text-foreground/85 sm:text-xl"
+              className="text-scrim truncate text-center text-sm italic text-foreground/85 sm:text-xl"
             >
               {radio.error ?? BUMPERS[bumper]!}
             </p>
@@ -287,12 +305,12 @@ function Index() {
             )}
             <div className="flex items-end gap-2 sm:gap-3">
               <button
-                aria-label="Ring the shop bell"
-                onClick={ringBell}
+                aria-label="Show Shayari"
+                onClick={showShayari}
                 className="glass-chrome mb-1 hidden shrink-0 items-center gap-1.5 rounded-full px-3 py-2 text-[11px] text-foreground/90 transition-all hover:text-foreground active:scale-95 sm:flex"
               >
-                <Bell className="size-3.5" />
-                <span className="hidden sm:inline">Bell</span>
+                <Feather className="size-3.5" />
+                <span className="hidden sm:inline">Shayari</span>
               </button>
               <div className="min-w-0 flex-1">
                 <PlayerBar

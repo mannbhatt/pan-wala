@@ -115,7 +115,7 @@ export function PlayerBar({
   const fraction = duration ? Math.min(1, current / duration) : 0;
   const pct = fraction * 100;
   const iconBtn =
-  "grid size-11 place-items-center rounded-full text-white/75 transition-colors hover:bg-white/10 hover:text-white active:scale-95 sm:size-10";
+  "grid size-8 place-items-center rounded-full text-white/75 transition-colors hover:bg-white/10 hover:text-white active:scale-95 sm:size-10";
 
   const fractionFromEvent = (clientX: number) => {
     const el = seekRef.current;
@@ -202,9 +202,9 @@ export function PlayerBar({
           aria-label={playing ? "Pause" : "Play"}
           onClick={onToggle}
           disabled={!ready}
-          className="grid size-11 shrink-0 place-items-center rounded-full bg-amber text-background transition-transform hover:scale-105 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50 sm:size-10"
+          className="grid size-9 shrink-0 place-items-center rounded-full bg-white text-slate-900 transition-transform hover:scale-105 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50 sm:size-12"
         >
-          {playing ? <Pause className="size-4" /> : <Play className="size-4" />}
+          {playing ? <Pause className="size-4 sm:size-5 fill-current" /> : <Play className="size-4 sm:size-5 fill-current" />}
         </button>
         <button id="next" aria-label="Next track" onClick={onNext} className={iconBtn}>
           <SkipForward className="size-4" />
