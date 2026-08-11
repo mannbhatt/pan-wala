@@ -1,10 +1,10 @@
 import mixpanel from "mixpanel-browser";
 
 // Initialize with token from environment variables
-const MIXPANEL_TOKEN = import.meta.env.VITE_MIXPANEL_TOKEN || "";
+const MIXPANEL_TOKEN = import.meta.env['VITE_MIXPANEL_TOKEN'] || "";
 
 // Only initialize if we're in the browser
-if (typeof window !== "undefined") {
+if (typeof window !== "undefined" && MIXPANEL_TOKEN) {
   mixpanel.init(MIXPANEL_TOKEN, {
     debug: import.meta.env.DEV, // Enable debug mode only in development
     autocapture: true,
