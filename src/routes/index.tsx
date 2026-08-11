@@ -3,7 +3,7 @@ import { useCallback, useEffect, useState } from "react";
 import { Bell, Info, Settings, RefreshCw, Share2, Feather } from "lucide-react";
 import { toast } from "sonner";
 import shopImg from "@/assets/paan-shop.jpg";
-import shopImgMobile from "@/assets/paan-shop-mobile.png";
+import shopImgMobile from "@/assets/paan-shop-mobile.jpg";
 import { BUMPERS, CATEGORIES, SHAYARIS, tracks as ALL_TRACKS } from "@/components/paan/data";
 import { PlayerBar } from "@/components/paan/PlayerBar";
 import { QueueOverlay } from "@/components/paan/QueueOverlay";
