@@ -141,7 +141,7 @@ export function PlayerBar({
 
   return (
     <div
-      className={`player-bar w-full transition-opacity duration-500 ${
+      className={`player-bar w-full transition-opacity duration-500 !rounded-full !px-5 !py-4 sm:!px-[0.9rem] sm:!py-[0.4rem] ${
         ready ? "" : "opacity-40 grayscale-[0.3]"
       }`}
     >

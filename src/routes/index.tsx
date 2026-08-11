@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useCallback, useEffect, useState } from "react";
 import { Bell, Info, Settings, RefreshCw, Share2, Feather } from "lucide-react";
 import { toast } from "sonner";
@@ -8,6 +8,7 @@ import { BUMPERS, CATEGORIES, SHAYARIS, tracks as ALL_TRACKS } from "@/component
 import { PlayerBar } from "@/components/paan/PlayerBar";
 import { QueueOverlay } from "@/components/paan/QueueOverlay";
 import { useYouTubeRadio } from "@/components/paan/useYouTubeRadio";
+import { trackEvent } from "@/lib/mixpanel";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -114,6 +115,7 @@ function Index() {
   const [shayariIndex, setShayariIndex] = useState(0);
 
   const showShayari = useCallback(() => {
+    trackEvent("Showed Shayari");
     setShayariIndex((prev) => {
       const next = (prev + 1) % SHAYARIS.length;
       toast(SHAYARIS[next], {
@@ -222,8 +224,8 @@ function Index() {
             सुन रहे हैं
           </span>
           <div className="flex items-center gap-2 justify-self-end">
-            <button aria-label="Ring the shop bell" onClick={ringBell} className={`${topIcon} sm:!hidden`}>
-              <Bell className="size-4" />
+            <button aria-label="Show Shayari" onClick={showShayari} className={topIcon}>
+              <Feather className="size-4" />
             </button>
             <button
               aria-label="Share this track"
@@ -232,12 +234,7 @@ function Index() {
             >
               <Share2 className="size-4" />
             </button>
-            <button aria-label="Settings" className={topIcon}>
-              <Settings className="size-4" />
-            </button>
-            <button aria-label="About this radio" className={topIcon}>
-              <Info className="size-4" />
-            </button>
+
           </div>
         </header>
 
@@ -273,11 +270,11 @@ function Index() {
 
         {/* Bottom chrome */}
         <div className="px-3 pb-3 sm:px-5 sm:pb-5">
-          <div className="mx-auto flex w-full max-w-4xl items-center justify-center gap-2 pb-2">
+          <div className="mx-auto flex w-full max-w-4xl items-center justify-center gap-0  sm:gap-2 pb-2">
             <p
               id="bumperText"
               aria-live="polite"
-              className="text-scrim truncate text-center text-sm italic text-foreground/85 sm:text-xl"
+              className="text-scrim truncate text-center text-md italic text-foreground/85 sm:text-xl"
             >
               {radio.error ?? BUMPERS[bumper]!}
             </p>
@@ -304,14 +301,6 @@ function Index() {
               />
             )}
             <div className="flex items-end gap-2 sm:gap-3">
-              <button
-                aria-label="Show Shayari"
-                onClick={showShayari}
-                className="glass-chrome mb-1 hidden shrink-0 items-center gap-1.5 rounded-full px-3 py-2 text-[11px] text-foreground/90 transition-all hover:text-foreground active:scale-95 sm:flex"
-              >
-                <Feather className="size-3.5" />
-                <span className="hidden sm:inline">Shayari</span>
-              </button>
               <div className="min-w-0 flex-1">
                 <PlayerBar
                   track={radio.track}
@@ -338,15 +327,15 @@ function Index() {
           <footer className="mx-auto mt-2 flex w-full max-w-4xl flex-wrap items-center justify-center gap-x-2 gap-y-0.5 [@media(max-height:480px)]:hidden text-[9px] text-foreground/40 sm:justify-end sm:text-[10px]">
             <span>Streaming powered by YouTube. No copyright infringement intended.</span>
             <span className="flex gap-2">
-              <a href="/terms" className="hover:text-foreground/70">
+              <Link to="/terms" className="hover:text-foreground/70">
                 Terms
-              </a>
-              <a href="/privacy" className="hover:text-foreground/70">
+              </Link>
+              <Link to="/privacy" className="hover:text-foreground/70">
                 Privacy
-              </a>
-              <a href="/feedback" className="hover:text-foreground/70">
+              </Link>
+              <Link to="/feedback" className="hover:text-foreground/70">
                 Feedback
-              </a>
+              </Link>
             </span>
           </footer>
         </div>
