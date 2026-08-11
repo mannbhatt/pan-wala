@@ -181,7 +181,7 @@ function Index() {
     "glass-chrome grid size-11 place-items-center rounded-full text-foreground/85 transition-all hover:text-foreground active:scale-95 sm:size-8";
 
   return (
-    <main className="dark relative min-h-screen overflow-hidden bg-background font-sans text-foreground">
+    <main className="dark relative h-[100dvh] w-full overflow-hidden bg-background font-sans text-foreground">
       <picture className="absolute inset-0 size-full">
         <source media="(max-width: 639px)" srcSet={shopImgMobile} />
         <source media="(min-width: 640px)" srcSet={shopImg} />
@@ -195,10 +195,10 @@ function Index() {
 
       {/* Hidden audio engine */}
       <div className="pointer-events-none absolute size-px overflow-hidden opacity-0">
-        <div id="yt-player" />
+        <div id="yt-player" className="pointer-events-none opacity-0" />
       </div>
 
-      <div className="relative flex min-h-screen flex-col">
+      <div className="relative flex h-[100dvh] flex-col">
         {/* Top chrome */}
         <header className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-3 p-3 sm:grid-cols-3 sm:p-5">
           <span
@@ -219,7 +219,7 @@ function Index() {
             <span id="listeners" suppressHydrationWarning>
               {listeners ?? ""}
             </span>{" "}
-            sun rahe hain
+            सुन रहे हैं
           </span>
           <div className="flex items-center gap-2 justify-self-end">
             <button aria-label="Ring the shop bell" onClick={ringBell} className={`${topIcon} sm:!hidden`}>
