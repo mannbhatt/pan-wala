@@ -26,7 +26,9 @@ export const Route = createFileRoute("/")({
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://panwala-radio.lovable.app/" },
+      { property: "og:image", content: new URL(shopImg, "https://panwala-radio.lovable.app/").href },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:image", content: new URL(shopImg, "https://panwala-radio.lovable.app/").href },
     ],
     links: [{ rel: "canonical", href: "https://panwala-radio.lovable.app/" }],
     scripts: [
